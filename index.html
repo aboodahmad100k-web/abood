@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مقهى رشفة</title>
+    <link rel="icon" href="images/rashfa-logo.jpg" type="image/jpeg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Poppins:wght@300;400;500;700;900&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        :root {
+            --color-primary: #f59e0b;
+            /* amber-500 */
+            --color-primary-dark: #d97706;
+            /* amber-600 */
+            --color-primary-darker: #b45309;
+            /* amber-700 */
+            --color-primary-darkest: #92400e;
+            /* amber-800 */
+            --color-text-base: #292524;
+            /* stone-800 */
+            --color-text-muted: #57534e;
+            /* stone-600 */
+            --color-bg-light: #f5f5f4;
+            /* stone-100 */
+            --color-bg-base: #fafaf9;
+            /* stone-50 */
+            --color-bg-dark: #292524;
+            /* stone-800 */
+            --color-text-light: #e7e5e4;
+            /* stone-300 */
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--color-bg-base);
+            color: var(--color-text-base);
+            line-height: 1.6;
+        }
+
+        html.ltr body {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body.nav-open {
+            overflow: hidden;
+        }
+
+        .container {
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .container {
+                max-width: 640px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                max-width: 768px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .container {
+                max-width: 1024px;
+            }
+        }
+
+        @media (min-width: 1280px) {
+            .container {
+                max-width: 1280px;
+            }
+        }
+
+        /* Header */
+        .main-header {
+            background-color: var(--color-bg-dark);
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .logo-image {
+            height: 45px;
+            width: auto;
+            border-radius: 4px;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        /* Desktop Navigation */
+        .main-nav-desktop {
+            display: none;
+        }
+        @media (min-width: 768px) {
+            .main-nav-desktop {
+                display: flex;
+                align-items: center;
+                gap: 2rem;
+            }
+            .main-nav-desktop a {
+                font-size: 1.125rem;
+                font-weight: 500;
+                color: var(--color-text-light);
+                text-decoration: none;
+                transition: color 0.3s ease;
+            }
+            .main-nav-desktop a:hover {
+                color: var(--color-primary);
+            }
+        }
+
+        /* Mobile Navigation */
+        .mobile-menu-toggle {
+            display: block;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            z-index: 1001;
+        }
+        .mobile-menu-toggle .icon-bar {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            margin: 5px 0;
+            transition: all 0.3s ease-in-out;
+        }
+        @media (min-width: 768px) {
+            .mobile-menu-toggle {
+                display: none;
+            }
+        }
+        
+        .main-nav-mobile {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 300px;
+            height: 100vh;
+            background-color: var(--color-bg-dark);
+            box-shadow: -5px 0 15px rgba(0,0,0,0.2);
+            transition: right 0.3s ease-in-out;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 6rem;
+            gap: 2rem;
+        }
+        html.ltr .main-nav-mobile {
+            right: auto;
+            left: -100%;
+            transition: left 0.3s ease-in-out;
+        }
+
+        .main-nav-mobile.is-open {
+            right: 0;
+        }
+        html.ltr .main-nav-mobile.is-open {
+            left: 0;
+        }
+        
+        .main-nav-mobile a {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-text-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            padding: 0.5rem 1rem;
+        }
+        .main-nav-mobile a:hover {
+            color: var(--color-primary);
+        }
+        
+        .nav-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .nav-overlay.is-open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+
+        .lang-switcher {
+            background: none;
+            border: 1px solid var(--color-primary-dark);
+            color: var(--color-primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.25rem;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .lang-switcher:hover {
+            background-color: var(--color-primary-dark);
+            color: white;
+        }
+
+
+        /* Hero Section */
+        #home {
+            height: 100vh;
+            background-color: #000;
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-attachment: scroll;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 6rem;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-content {
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 2rem 3rem;
+            border-radius: 0.5rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .hero-content h2 {
+            display: none; /* The logo in background replaces this */
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .cta-button {
+            background-color: var(--color-primary-dark);
+            color: white;
+            font-weight: 700;
+            padding: 0.75rem 2rem;
+            border-radius: 9999px;
+            font-size: 1.125rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            transform-origin: center;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .cta-button:hover {
+            background-color: var(--color-primary-darker);
+            transform: scale(1.05);
+        }
+
+        /* General Section Styles */
+        section {
+            padding-top: 5rem;
+            padding-bottom: 5rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.25rem;
+            font-weight: 900;
+            color: var(--color-primary-darkest);
+        }
+
+        .section-title p {
+            font-size: 1.125rem;
+            color: var(--color-text-muted);
+            margin-top: 0.5rem;
+        }
+
+        /* Menu Section */
+        #menu {
+            background-color: var(--color-bg-light);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .menu-category-card {
+            background-color: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .menu-category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .menu-category-image {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+        }
+
+        .menu-category-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-category-content h3 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--color-text-base);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .menu-items-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            flex-grow: 1;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .menu-item-details {
+            flex: 1;
+        }
+
+        .menu-item-name {
+            font-weight: 700;
+            font-size: 1.125rem;
+            color: var(--color-text-base);
+        }
+
+        .menu-item-description {
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+            margin-top: 0.25rem;
+            line-height: 1.5;
+        }
+
+        .menu-item-price {
+            font-weight: 700;
+            font-size: 1.125rem;
+            color: var(--color-primary-darker);
+            white-space: nowrap;
+        }
+
+
+        /* About Section */
+        #about {
+            background-color: white;
+        }
+
+        .about-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        @media (min-width: 768px) {
+            .about-content {
+                flex-direction: row;
+            }
+        }
+
+        .about-image,
+        .about-text {
+            width: 100%;
+        }
+
+        @media (min-width: 768px) {
+
+            .about-image,
+            .about-text {
+                width: 50%;
+            }
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 0.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .about-text {
+            font-size: 1.125rem;
+            color: var(--color-text-muted);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            line-height: 1.8;
+        }
+
+        .about-text strong {
+            color: var(--color-text-base);
+        }
+
+        /* Contact Section */
+        #contact {
+            background-color: var(--color-bg-light);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+
+        @media (min-width: 1024px) {
+            .contact-grid {
+                grid-template-columns: repeat(2, 1fr);
+                align-items: stretch;
+            }
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .info-item .icon {
+            flex-shrink: 0;
+            background-color: var(--color-primary-dark);
+            color: white;
+            padding: 0.75rem;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .info-item .icon svg {
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+
+        .info-item h4 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--color-text-base);
+        }
+
+        .info-item p {
+            color: var(--color-text-muted);
+            margin-top: 0.25rem;
+        }
+
+        .map-container {
+            border-radius: 0.5rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            width: 100%;
+            height: 100%;
+            min-height: 450px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+
+        /* Footer */
+        .main-footer {
+            background-color: var(--color-bg-dark);
+            color: var(--color-text-light);
+            padding: 1.5rem 0;
+            text-align: center;
+        }
+    </style>
+    <link rel="icon" type="image/png" href="im/coffee-bg.jpg">
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.21.0"
+  }
+}
+</script>
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <a href="#home" class="logo">
+                <img src="im/coffee-bg.jpg" alt="Rashfa Cafe Logo" class="logo-image">
+                <span class="logo-text" data-ar="رشفة" data-en="Rashfa">رشفة</span>
+            </a>
+            <nav class="main-nav-desktop">
+                <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+                <a href="#menu" data-ar="القائمة" data-en="Menu">القائمة</a>
+                <a href="#about" data-ar="عن رشفة" data-en="About">عن رشفة</a>
+                <a href="#contact" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a>
+                <button id="lang-switcher-desktop" class="lang-switcher">English</button>
+            </nav>
+            <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-label="Open menu">
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+        </div>
+    </header>
+    
+    <div id="nav-overlay" class="nav-overlay"></div>
+
+    <nav id="main-nav-mobile" class="main-nav-mobile">
+        <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+        <a href="#menu" data-ar="القائمة" data-en="Menu">القائمة</a>
+        <a href="#about" data-ar="عن رشفة" data-en="About">عن رشفة</a>
+        <a href="#contact" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a>
+        <button id="lang-switcher-mobile" class="lang-switcher">English</button>
+    </nav>
+
+
+    <main>
+        <!-- Home Section -->
+        <section id="home" style="background-image: url('im/coffee-bg.jpg');">
+            <div class="hero-content">
+                <h2 data-ar="رشفة" data-en="Rashfa">رشفة</h2>
+                <p data-ar="حيث تبدأ كل قصة بفنجان قهوة" data-en="Where every story begins with a cup of coffee">حيث
+                    تبدأ كل قصة بفنجان قهوة</p>
+                <a href="#menu" class="cta-button" data-ar="اكتشف قائمتنا" data-en="Discover Our Menu">اكتشف قائمتنا</a>
+            </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section id="menu">
+            <div class="container">
+                <div class="section-title">
+                    <h2 data-ar="قائمتنا" data-en="Our Menu">قائمتنا</h2>
+                    <p data-ar="مزيج من النكهات الأصيلة والمبتكرة"
+                        data-en="A blend of authentic and innovative flavors">مزيج من النكهات الأصيلة والمبتكرة</p>
+                </div>
+
+                <div class="menu-grid">
+                    <!-- Hot Drinks Card -->
+                    <div class="menu-category-card">
+                        <img src="im/menu-5.png" alt="Hot Drinks" class="menu-category-image">
+                        <div class="menu-category-content">
+                            <h3 data-ar="مشروبات ساخنة" data-en="Hot Drinks">مشروبات ساخنة</h3>
+                            <div class="menu-items-list">
+                                <div class="menu-item">
+                                    <div class="menu-item-details">
+                                        <span class="menu-item-name" data-ar="سبانش لاتيه" data-en="Spanish Latte">سبانش لاتيه</span>
+                                        <p class="menu-item-description"
+                                            data-ar="مزيج كريمي وحلو من الإسبريسو مع الحليب المبخر ولمسة من الحليب المكثف."
+                                            data-en="A creamy and sweet blend of espresso with steamed milk and a touch of condensed milk.">
+                                            مزيج كريمي وحلو من الإسبريسو مع الحليب المبخر ولمسة من الحليب المكثف.</p>
+                                    </div>
+                                    <span class="menu-item-price">2.00</span>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-details">
+                                        <span class="menu-item-name" data-ar="بستاشيو لاتيه" data-en="Pistachio Latte">بستاشيو لاتيه</span>
+                                        <p class="menu-item-description"
+                                            data-ar="نكهة الفستق الغنية مع الإسبريسو الناعم والحليب الرغوي."
+                                            data-en="Rich pistachio flavor with smooth espresso and foamed milk.">
+                                            نكهة الفستق الغنية مع الإسبريسو الناعم والحليب الرغوي.</p>
+                                    </div>
+                                    <span class="menu-item-price">2.00</span>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-details">
+                                        <span class="menu-item-name" data-ar="كاراميل ماكياتو" data-en="Caramel Macchiato">كاراميل ماكياتو</span>
+                                        <p class="menu-item-description"
+                                            data-ar="طبقات من الحليب المبخر، الإسبريسو، ورذاذ الكراميل الحلو."
+                                            data-en="Layers of steamed milk, espresso, and sweet caramel drizzle.">
+                                            طبقات من الحليب المبخر، الإسبريسو، ورذاذ الكراميل الحلو.</p>
+                                    </div>
+                                    <span class="menu-item-price">2.00</span>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-details">
+                                        <span class="menu-item-name" data-ar="هوت شوكليت" data-en="Hot Chocolate">هوت شوكليت</span>
+                                        <p class="menu-item-description"
+                                            data-ar="شوكولاتة غنية ودافئة، المشروب المثالي للحظات الدفء."
+                                            data-en="Rich and warm chocolate, the perfect drink for cozy moments.">
+                                            شوكولاتة غنية ودافئة، المشروب المثالي للحظات الدفء.</p>
+                                    </div>
+                                    <span class="menu-item-price">1.50</span>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-details">
+                                        <span class="menu-item-name" data-ar="قهوة مختصة " data-en="Specialty Coffee ">قهوة مختصة </span>
+                                        <p class="menu-item-description"
+                                            data-ar="قهوة مقطرة يدوياً تبرز النكهات الفريدة لحبوب البن المختارة."
+                                            data-en="Hand-poured drip coffee that highlights the unique flavors of selected beans.">
+                                            قهوة مقطرة يدوياً تبرز النكهات الفريدة لحبوب البن المختارة.</p>
+                                    </div>
+                                    <span class="menu-item-price">2.00</span>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-details">
+                                        <span class="menu-item-name" data-ar="لاتيه" data-en="Latte">لاتيه</span>
+                                        <p class="menu-item-description"
+                                            data-ar="إسبريسو غني مع كمية وافرة من الحليب المبخر وقليل من الرغوة."
+                                            data-en="Rich espresso with plenty of steamed milk and a little foam.">
+                                            إسبريسو غني مع كمية وافرة من الحليب المبخر وقليل من الرغوة.</p>
+                                    </div>
+                                    <span class="menu-item-price">2.00</span>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-details">
+                                        <span class="menu-item-name" data-ar="اسبريسو" data-en="Espresso">اسبريسو</span>
+                                        <p class="menu-item-description"
+                                            data-ar="قهوه ذات طعم قوي "
+                                            data-en="Strong flavor for coffee">
+                                            مزيج متوازن من الإسبريسو والحليب المبخر بقوام مخملي.</p>
+                                    </div>
+                                    <span class="menu-item-price">1.00</span>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-details">
+                                        <span class="menu-item-name" data-ar="امريكانو" data-en="Americano">موكا</span>
+                                        <p class="menu-item-description"
+                                            data-ar="قهوه خفيفه ذات طعم لذيذ"
+                                            data-en="delicious coffee flavor">
+                                            قهوه خفيفه ذات طعم لذيذ</p>
+                                    </div>
+                                    <span class="menu-item-price">1.00</span>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-details">
+                                        <span class="menu-item-name" data-ar="قهوة تركية" data-en="Turkish Coffee">قهوة تركية</span>
+                                        <p class="menu-item-description"
+                                            data-ar="قهوة غنية وداكنة تُحضّر بالطريقة التقليدية الأصيلة."
+                                            data-en="Rich, dark coffee prepared in the authentic traditional way.">
+                                            قهوة غنية وداكنة تُحضّر بالطريقة التقليدية الأصيلة.</p>
+                                    </div>
+                                    <span class="menu-item-price">0.60</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cold Drinks Card -->
+                    <div class="menu-category-card">
+                        <img src="im/menu-2.png" alt="Cold Drinks" class="menu-category-image">
+                        <div class="menu-category-content">
+                            <h3 data-ar="مشروبات باردة" data-en="Cold Drinks">مشروبات باردة</h3>
+                            <div class="menu-items-list">
+                                <div class="menu-item">
+                                    <div class="menu-item-details">
+                                        <span class="menu-item-name" data-ar=" سبانش "
+                                            data-en=" Spanish "> سبانش </span>
+                                        <p class="menu-item-description"
+                                            data-ar="نسختنا الباردة والمنعشة من اللاتيه الإسباني المحبوب."
+                                            data-en="Our cool and refreshing version of the beloved Spanish .">
+                                            نسختنا الباردة والمنعشة من اللاتيه الإسباني المحبوب.</p>
+                                    </div>
+                                    <span class="menu-item-price">2.00</span>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-details">
+                                        <span class="menu-item-name" data-ar="كرامل" data-en="Caramel ">كرامل</span>
+                                        <p class="menu-item-description"
+                                            data-ar="مشروب بارد ومنعش من الكراميل"
+                                            data-en="cold drink Fresh whith coffee">
+                                            مشروب بارد ومنعش من الكراميل</p>
+                                    </div>
+                                    <span class="menu-item-price">2.00</span>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-details">
+                                        <span class="menu-item-name" data-ar="بيستاشيو"
+                                            data-en="Pistachio ">بيستاشيو</span>
+                                        <p class="menu-item-description"
+                                            data-ar="قهوة بارده ممزوجه بمسحوق الفستق الكريمي "
+                                            data-en="ice coffee whith pistachio cream">
+                                            قهوة ممزوجة بالثلج والحليب لمشروب بارد وكريمي.</p>
+                                    </div>
+                                    <span class="menu-item-price">2.00</span>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-details">
+                                        <span class="menu-item-name" data-ar="ايس امريكانو" data-en="Iced Americano">ايس
+                                            امريكانو</span>
+                                        <p class="menu-item-description" data-ar="أمريكانو مثلج، منعش ونقي."
+                                            data-en="Chilled Americano, crisp and refreshing.">أمريكانو مثلج، منعش ونقي.
+                                        </p>
+                                    </div>
+                                    <span class="menu-item-price">2.00</span>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-details">
+                                        <span class="menu-item-name" data-ar="امريكانو" data-en="Americano">كولد
+                                            برو</span>
+                                        <p class="menu-item-description"
+                                            data-ar="قهوه مثلجه بطعم خفيف ولذيذ"
+                                            data-en="iced coffee smooth flavor delicious">
+                                        قهوه مثلجه ذات طعم خفيف ولذيذ</p>
+                                    </div>
+                                    <span class="menu-item-price">S: 1.00  / L:200</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rashfa Specials Card -->
+                    <div class="menu-category-card">
+                        <img src="im/mr.jpg" alt="Rashfa Specials" class="menu-category-image">
+                        <div class="menu-category-content">
+                            <h3 data-ar="مشروبات رشفة" data-en="Rashfa Specials">مشروبات رشفة</h3>
+                            <div class="menu-items-list">
+                                <div class="menu-item">
+                                    <div class="menu-item-details">
+                                        <span class="menu-item-name" data-ar="ايس تي " data-en=" Iced Tea">ايس تي </span>
+                                        <p class="menu-item-description"
+                                            data-ar="شاي مثلج منعش مثالي ليوم حار."
+                                            data-en="Refreshing iced tea perfect for a hot day.">
+                                            شاي مثلج منعش مثالي ليوم حار.</p>
+                                    </div>
+                                    <span class="menu-item-price">2.00</span>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-details">
+                                        <span class="menu-item-name" data-ar="موهيتو غازي"
+                                            data-en="Strawberry Mohito">موهيتو فراولة</span>
+                                        <p class="menu-item-description"
+                                            data-ar="لمسة حلوة على الموهيتو الكلاسيكي مع مشروبك الغازي المفضل ."
+                                            data-en="A sweet twist on the classic mohito with your favorite drink ">
+                                            لمسة حلوة على الموهيتو الكلاسيكي مع مشروبك الغازي المفضل .</p>
+                                    </div>
+                                    <span class="menu-item-price">2.00</span>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-details">
+                                        <span class="menu-item-name" data-ar="موهيتو مع مشروب طاقه" data-en="mohito with energy drink">موهيتو مشروب طاقه</span>
+                                        <p class="menu-item-description"
+                                            data-ar="لمسة حلوة على الموهيتو الكلاسيكي مع مشروب طاقه "
+                                            data-en="A sweet twist on the classic mohito with your favorite energy drink ">
+                                            لمسة حلوة على الموهيتو الكلاسيكي مع مشروب طاقه </p>
+                                    </div>
+                                    <span class="menu-item-price">1.00</span>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-details">
+                                        <span class="menu-item-name" data-ar="فرابتشينو"
+                                            data-en="Frappuccino ">فرابتشينو</span>
+                                        <p class="menu-item-description"
+                                            data-ar="قهوه بارده بطعم كريمي"
+                                            data-en="iced coffe whith creamyn flavor">
+                                        قهوه بارده بطعم كريمي</p>
+                                    </div>
+                                    <span class="menu-item-price">1.00</span>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-details">
+                                        <span class="menu-item-name" data-ar="سموذي" data-en="Smoothie">سموذي</span>
+                                        <p class="menu-item-description"
+                                            data-ar="مزيج غني من فاكهة الطازجة لمشروب استوائي صحي."
+                                            data-en="A rich blend of fresh fruits for a healthy, tropical drink">
+                                            كرة من آيس كريم الفانيلا مغمورة بجرعة إسبريسو ساخنة.</p>
+                                    </div>
+                                    <span class="menu-item-price">2.25</span>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-details">
+                                        <span class="menu-item-name" data-ar="رد فلفت لاتيه" data-en="Red Velvet Latte">رد فلفت لاتيه</span>
+                                        <p class="menu-item-description"
+                                            data-ar="مشروب كريمي بنكهة كيكة الرد فلفت، تجربة حلوى في كوب."
+                                            data-en="A creamy drink with the flavor of red velvet cake, a dessert in a cup.">
+                                            مشروب كريمي بنكهة كيكة الرد فلفت، تجربة حلوى في كوب.</p>
+                                    </div>
+                                    <span class="menu-item-price">2.25</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Desserts Card -->
+                    <div class="menu-category-card">
+                        <img src="im/cheesecake-1-22.jpg" alt="Desserts" class="menu-category-image">
+                        <div class="menu-category-content">
+                            <h3 data-ar="حلا رشفة" data-en="Rashfa Desserts">حلا رشفة</h3>
+                            <div class="menu-items-list">
+                                <div class="menu-item">
+                                    <div class="menu-item-details">
+                                        <span class="menu-item-name" data-ar="ميني بان كيك" data-en="Mini Pancake">ميني بان كيك</span>
+                                        <p class="menu-item-description"
+                                            data-ar="قطع بانكيك صغيرة وهشة مغطاة بالصوص الذي تفضله."
+                                            data-en="Small, fluffy pancake bites covered in your favorite sauce.">قطع
+                                            بانكيك صغيرة وهشة مغطاة بالصوص الذي تفضله.</p>
+                                    </div>
+                                    <span class="menu-item-price">2.00</span>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-details">
+                                        <span class="menu-item-name" data-ar="وافل ستيك" data-en="Waffle Stick">وافل ستيك</span>
+                                        <p class="menu-item-description"
+                                            data-ar="وافل مقرمش على شكل عصا لمتعة سهلة ولذيذة."
+                                            data-en="A crispy waffle on a stick for an easy and delicious treat.">وافل
+                                            مقرمش على شكل عصا لمتعة سهلة ولذيذة.</p>
+                                    </div>
+                                    <span class="menu-item-price">2.00</span>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-details">
+                                        <span class="menu-item-name" data-ar="كوكيز" data-en="Cookies">كوكيز</span>
+                                        <p class="menu-item-description"
+                                            data-ar="كوكيز طازج ودافئ بحبيبات الشوكولاتة الذائبة."
+                                            data-en="Fresh and warm cookies with melted chocolate chips.">كوكيز طازج
+                                            ودافئ بحبيبات الشوكولاتة الذائبة.</p>
+                                    </div>
+                                    <span class="menu-item-price">1.50</span>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-details">
+                                        <span class="menu-item-name" data-ar="تشيز كيك" data-en="Cheesecake">تشيز كيك</span>
+                                        <p class="menu-item-description"
+                                            data-ar="تشيز كيك كريمي وغني مع قاعدة من بسكويت الجراهام."
+                                            data-en="Creamy, rich cheesecake with a graham cracker crust.">تشيز كيك
+                                            كريمي وغني مع قاعدة من بسكويت الجراهام.</p>
+                                    </div>
+                                    <span class="menu-item-price">2.50</span>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-details">
+                                        <span class="menu-item-name" data-ar="براوني" data-en="Brownie">براوني</span>
+                                        <p class="menu-item-description"
+                                            data-ar="براوني الشوكولاتة الفاخر، يقدم دافئاً."
+                                            data-en="Fudgy chocolate brownie, served warm.">براوني الشوكولاتة الفاخر،
+                                            يقدم دافئاً.</p>
+                                    </div>
+                                    <span class="menu-item-price">1.75</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- About Section -->
+        <section id="about">
+            <div class="container">
+                <div class="section-title">
+                    <h2 data-ar="قصتنا" data-en="Our Story">قصتنا</h2>
+                    <p data-ar="من شغف إلى فنجان" data-en="From Passion to a Cup">من شغف إلى فنجان</p>
+                </div>
+                <div class="about-content">
+                    <div class="about-image">
+                        <img src="im/f1.jpg" alt="Inside Rashfa Cafe">
+                    </div>
+                    <div class="about-text">
+                         <p data-ar="في رشفة، نؤمن أن القهوة ليست مجرد مشروب، بل هي تجربة حسية تجمع الناس وتصنع الذكريات. بدأنا رحلتنا بشغف لتقديم أجود أنواع القهوة من مصادر عالمية مختارة بعناية، في أجواء دافئة ومريحة تليق بعملائنا.
+                            نحن أكثر من مجرد مقهى؛ نحن ملتقى للأصدقاء، ومساحة هادئة للعمل والإبداع، ووجهة لكل من يبحث عن لحظات من الصفاء مع فنجان قهوة لا يُنسى.
+                            كل فنجان نقدمه يحمل اهتمامنا بأدق التفاصيل، من اختيار المكونات الطازجة وحتى فن الرسم على رغوة اللاتيه. ندعوكم لزيارتنا والتمتع بتجربة قهوة مميزة مع رشفة    "
+                            data-en="At Rashfa, we believe coffee is more than a drink—it’s an experience that brings people together and creates memories.
+                            Our passion is to serve exceptional coffee from carefully selected sources in a warm, welcoming atmosphere.
+                            We’re more than a café; we’re a place for friends to meet, for quiet work or creativity, and for anyone seeking a peaceful moment with an unforgettable cup.
+                            Every coffee we serve reflects our care, from quality ingredients to the artful touch of latte foam.
+                            Come visit us and be part of the Rashfa story.">
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <div class="container">
+                <div class="section-title">
+                    <h2 data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</h2>
+                    <p data-ar="نحن هنا للإجابة على جميع استفساراتكم" data-en="We're here to answer all your inquiries">
+                        نحن هنا للإجابة على جميع استفساراتكم</p>
+                </div>
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <div class="info-item">
+                            <div class="icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z">
+                                    </path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 data-ar="العنوان" data-en="Address">العنوان</h4>
+                                <p data-ar="عمان , جبل القصور"
+                                    data-en="Amman, Jabal Al-Qusour">
+                                    عمان , جبل القصور
+                                </p>
+                                    
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 data-ar="الهاتف" data-en="Phone">الهاتف</h4>
+                                <p>+962 7 9123 4567</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</h4>
+                                <p>contact@rashfa.jo</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="map-container">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3387.421090226966!2d35.92641347562662!3d31.895154374044544!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMzHCsDUzJzQyLjYiTiAzNcKwNTUnNDQuNCJF!5e0!3m2!1sen!2sus!4v1759026793077!5m2!1sen!2sus"
+                            allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p data-ar="&copy; 2024 مقهى رشفة. جميع الحقوق محفوظة."
+                data-en="&copy; 2024 Rashfa Cafe. All rights reserved.">&copy; 2024 مقهى رشفة. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Language Switching Logic ---
+            const langSwitcherDesktop = document.getElementById('lang-switcher-desktop');
+            const langSwitcherMobile = document.getElementById('lang-switcher-mobile');
+            const translatableElements = document.querySelectorAll('[data-en]');
+            const htmlEl = document.documentElement;
+
+            const setLanguage = (lang) => {
+                htmlEl.lang = lang;
+                htmlEl.dir = lang === 'ar' ? 'rtl' : 'ltr';
+                htmlEl.classList.toggle('ltr', lang === 'en');
+
+                translatableElements.forEach(el => {
+                    const translation = el.dataset[lang];
+                    if (el.tagName.toLowerCase() === 'p' && (el.classList.contains('menu-item-description') || el.parentNode.classList.contains('about-text'))) {
+                         el.textContent = translation;
+                    } else if (translation && translation.includes('&copy;')) {
+                        el.innerHTML = translation;
+                    } else if (translation) {
+                        el.textContent = translation;
+                    }
+                });
+                
+                const switcherText = lang === 'ar' ? 'English' : 'العربية';
+                langSwitcherDesktop.textContent = switcherText;
+                langSwitcherMobile.textContent = switcherText;
+                
+                localStorage.setItem('preferredLanguage', lang);
+            };
+
+            const toggleLanguage = () => {
+                const currentLang = htmlEl.lang;
+                const newLang = currentLang === 'ar' ? 'en' : 'ar';
+                setLanguage(newLang);
+            };
+
+            langSwitcherDesktop.addEventListener('click', toggleLanguage);
+            langSwitcherMobile.addEventListener('click', toggleLanguage);
+
+            const savedLang = localStorage.getItem('preferredLanguage') || 'ar';
+            setLanguage(savedLang);
+
+            // --- Mobile Navigation Logic ---
+            const menuToggle = document.getElementById('mobile-menu-toggle');
+            const mobileNav = document.getElementById('main-nav-mobile');
+            const navOverlay = document.getElementById('nav-overlay');
+            const navLinks = mobileNav.querySelectorAll('a, button');
+
+            const openMenu = () => {
+                mobileNav.classList.add('is-open');
+                navOverlay.classList.add('is-open');
+                document.body.classList.add('nav-open');
+            };
+
+            const closeMenu = () => {
+                mobileNav.classList.remove('is-open');
+                navOverlay.classList.remove('is-open');
+                document.body.classList.remove('nav-open');
+            };
+
+            menuToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (mobileNav.classList.contains('is-open')) {
+                    closeMenu();
+                } else {
+                    openMenu();
+                }
+            });
+
+            navOverlay.addEventListener('click', closeMenu);
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', closeMenu);
+            });
+        });
+    </script>
+
+</body>
+
+</html>
